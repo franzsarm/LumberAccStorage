@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Roblox Account Vault</title>
+  <title>LT2 Account Vault</title>
   <style>
     * {
       box-sizing: border-box;
@@ -23,7 +23,7 @@
 
     .container {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
     }
 
     .card {
@@ -35,21 +35,21 @@
     }
 
     h1, h2 {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       margin-bottom: 4px;
       color: #ffffff;
     }
 
     p.sub {
       color: #94a3b8;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       margin-bottom: 16px;
     }
 
     .tabs {
       display: flex;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       border-bottom: 1px solid #2d3139;
       padding-bottom: 8px;
     }
@@ -58,12 +58,11 @@
       background: transparent;
       border: none;
       color: #94a3b8;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 6px;
-      transition: background-color 0.15s, color 0.15s;
     }
 
     .tab-btn.active {
@@ -98,7 +97,7 @@
       border: 1px solid #2d3139;
       border-radius: 6px;
       color: #ffffff;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
     textarea {
@@ -108,12 +107,12 @@
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: #3b82f6;
+      border-color: #d97706;
     }
 
     .input-with-btn {
       display: flex;
-      gap: 5px;
+      gap: 6px;
     }
 
     .input-with-btn input {
@@ -122,28 +121,27 @@
 
     button.btn {
       width: 100%;
-      padding: 8px 12px;
-      background-color: #2563eb;
+      padding: 9px 12px;
+      background-color: #d97706;
       color: #ffffff;
       border: none;
       border-radius: 6px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s, opacity 0.15s;
     }
 
     button.btn:hover {
-      background-color: #1d4ed8;
+      background-color: #b45309;
     }
 
     button.btn-secondary {
       background-color: #2d3139;
       color: #e2e8f0;
       padding: 5px 9px;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       width: auto;
-      font-weight: 600;
+      font-weight: 500;
     }
 
     button.btn-secondary:hover {
@@ -151,51 +149,31 @@
     }
 
     button.btn-danger {
-      background-color: #dc2626;
-      color: #ffffff;
+      background-color: #991b1b;
+      color: #fee2e2;
       padding: 5px 9px;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       width: auto;
-      font-weight: 600;
+      font-weight: 500;
     }
 
     button.btn-danger:hover {
-      background-color: #b91c1c;
+      background-color: #dc2626;
     }
 
-    button.btn-ghost {
-      background: transparent;
-      border: 1px solid #2d3139;
-      color: #cbd5e1;
-      padding: 5px 9px;
-      font-size: 0.74rem;
-      width: auto;
-      font-weight: 600;
-    }
-
-    button.btn-ghost:hover {
-      background-color: #2d3139;
+    button.btn-danger.confirm {
+      background-color: #ef4444;
       color: #ffffff;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .btn-row .btn {
-      flex: 1;
+      font-weight: 700;
     }
 
     .error {
       color: #f87171;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       margin-bottom: 10px;
       min-height: 16px;
     }
 
-    /* Header Bar */
     .header-bar {
       display: flex;
       justify-content: space-between;
@@ -208,75 +186,96 @@
     .header-actions {
       display: flex;
       gap: 6px;
-      align-items: center;
       flex-wrap: wrap;
-    }
-
-    .header-sub {
-      font-size: 0.74rem;
-      color: #94a3b8;
     }
 
     /* Stats Bar */
     .stats-bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 10px;
     }
 
-    .stat-pill {
-      flex: 1;
+    .stat-box {
       background-color: #1b1d22;
       border: 1px solid #2d3139;
       border-radius: 8px;
-      padding: 8px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
+      padding: 8px 10px;
+      text-align: center;
     }
 
     .stat-label {
+      font-size: 0.68rem;
       color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
-    .stat-value {
+    .stat-val {
+      font-size: 0.98rem;
       font-weight: 700;
       color: #ffffff;
-      font-size: 0.88rem;
+      margin-top: 2px;
     }
 
-    .stat-value.robux {
+    .stat-val.cash {
       color: #34d399;
     }
 
-    /* Collapsible Form Card */
-    .form-toggle-row {
+    /* Collapsible Add/Edit Form */
+    .form-toggle-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
+      cursor: pointer;
+      user-select: none;
     }
 
-    #account-form-card {
-      padding: 14px;
-      margin-bottom: 12px;
+    .form-toggle-header h3 {
+      font-size: 0.92rem;
+      color: #f1f5f9;
     }
 
-    .form-card-header {
+    .form-body {
+      margin-top: 12px;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 8px;
+      margin-top: 4px;
+    }
+
+    .slot-input-wrap {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      background-color: #111215;
+      border: 1px solid #2d3139;
+      border-radius: 6px;
+      overflow: hidden;
     }
 
-    .form-card-header h3 {
-      font-size: 0.9rem;
-      color: #ffffff;
+    .slot-input-wrap span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fbbf24;
+      background-color: #23262d;
+      padding: 7px 6px;
+      min-width: 28px;
+      text-align: center;
+      border-right: 1px solid #2d3139;
     }
 
-    /* Controls: Search + Sort + Filter Pills */
+    .slot-input-wrap input {
+      border: none;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      border-radius: 0;
+    }
+
+    /* Controls (Search / Sort / Filters) */
     .controls-row {
       display: flex;
       gap: 8px;
@@ -289,58 +288,40 @@
 
     .controls-row select {
       width: auto;
-      min-width: 128px;
-      font-size: 0.8rem;
-      padding: 7px 8px;
+      min-width: 130px;
     }
 
     .filter-pills {
       display: flex;
-      gap: 5px;
-      margin-bottom: 10px;
+      gap: 6px;
       flex-wrap: wrap;
+      margin-bottom: 10px;
     }
 
-    .filter-pill {
+    .pill {
       background-color: #1b1d22;
       border: 1px solid #2d3139;
       color: #94a3b8;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
     }
 
-    .filter-pill:hover {
-      color: #ffffff;
-      border-color: #475569;
-    }
-
-    .filter-pill.active {
-      background-color: #2563eb;
-      border-color: #2563eb;
+    .pill.active {
+      background-color: #d97706;
+      border-color: #d97706;
       color: #ffffff;
     }
 
-    /* COMPACT ACCOUNT CARDS ("accounts box" made small) */
-    #accounts-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    /* Compact Account Cards */
     .acc-item {
       background-color: #1b1d22;
       border: 1px solid #2d3139;
       border-radius: 8px;
       padding: 10px 12px;
-      transition: border-color 0.15s;
-    }
-
-    .acc-item:hover {
-      border-color: #3f4451;
+      margin-bottom: 8px;
     }
 
     .acc-top {
@@ -348,19 +329,19 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
-    .acc-top-left {
+    .acc-title-wrap {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       min-width: 0;
     }
 
     .acc-username {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86rem;
+      font-family: monospace;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #ffffff;
       white-space: nowrap;
@@ -369,77 +350,97 @@
     }
 
     .badge {
-      font-size: 0.65rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
-      background-color: #2d3139;
-      color: #cbd5e1;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.3px;
       flex-shrink: 0;
     }
 
     .badge-main { background-color: #1e3a8a; color: #93c5fd; }
-    .badge-alt { background-color: #374151; color: #e5e7eb; }
     .badge-storage { background-color: #064e3b; color: #6ee7b7; }
-    .badge-trading { background-color: #78350f; color: #fcd34d; }
+    .badge-base { background-color: #78350f; color: #fcd34d; }
+    .badge-wood { background-color: #5c2d16; color: #fdba74; }
+    .badge-mule { background-color: #374151; color: #e5e7eb; }
 
-    .robux-tag {
-      font-size: 0.74rem;
+    .cash-tag {
+      font-size: 0.78rem;
       color: #34d399;
       font-weight: 700;
+      white-space: nowrap;
       flex-shrink: 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    .acc-line {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      color: #e2e8f0;
-      margin-bottom: 3px;
-      word-break: break-all;
-      line-height: 1.3;
+    .acc-pass-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      background-color: #111215;
+      border: 1px solid #252830;
+      border-radius: 5px;
+      padding: 4px 8px;
+      margin-bottom: 6px;
+      gap: 6px;
     }
 
-    .acc-line span {
-      color: #94a3b8;
+    .acc-pass-row span.lbl {
+      color: #64748b;
     }
 
-    .acc-meta {
-      font-size: 0.72rem;
-      color: #94a3b8;
-      margin-top: 2px;
+    .acc-slots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 8px;
+      margin-bottom: 6px;
+    }
+
+    .slot-chip {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      background-color: #14161a;
+      border: 1px solid #262932;
+      border-radius: 4px;
+      padding: 3px 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .acc-desc {
-      margin-top: 4px;
-      padding-top: 4px;
-      border-top: 1px solid #262a31;
-      font-size: 0.73rem;
+    .slot-chip b {
+      color: #fbbf24;
+      margin-right: 4px;
+    }
+
+    .slot-chip.empty-slot {
+      color: #475569;
+    }
+
+    .acc-meta {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .acc-meta strong {
       color: #cbd5e1;
-      line-height: 1.3;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      white-space: pre-wrap;
     }
 
     .acc-actions {
       display: flex;
-      gap: 4px;
-      margin-top: 7px;
+      gap: 5px;
+      margin-top: 6px;
       flex-wrap: wrap;
     }
 
-    .acc-actions .btn {
-      padding: 3px 7px;
-      font-size: 0.69rem;
-      border-radius: 5px;
+    .acc-actions button {
+      padding: 4px 7px;
+      font-size: 0.72rem;
     }
 
     .hidden {
@@ -450,66 +451,52 @@
       text-align: center;
       color: #64748b;
       font-size: 0.85rem;
-      padding: 24px 0;
-      background-color: #1b1d22;
-      border: 1px dashed #2d3139;
-      border-radius: 8px;
+      padding: 20px 0;
     }
 
-    /* Toast Notification */
-    #toast {
+    .toast {
       position: fixed;
       bottom: 18px;
-      right: 18px;
-      background-color: #1b1d22;
-      border: 1px solid #3b82f6;
-      color: #f8fafc;
-      font-size: 0.8rem;
-      font-weight: 600;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #1f2937;
+      color: #f9fafb;
+      border: 1px solid #374151;
       padding: 8px 14px;
       border-radius: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      font-size: 0.8rem;
+      font-weight: 600;
       opacity: 0;
-      transform: translateY(10px);
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 1000;
+      transition: all 0.2s ease;
+      z-index: 999;
     }
 
-    #toast.show {
+    .toast.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateX(-50%) translateY(0);
     }
 
-    #toast.error-toast {
-      border-color: #dc2626;
-      color: #fca5a5;
-    }
-
-    @media (max-width: 460px) {
-      .form-row {
-        flex-direction: column;
-        gap: 0;
+    @media (max-width: 440px) {
+      .slots-grid, .acc-slots {
+        grid-template-columns: 1fr;
       }
-      .controls-row {
-        flex-direction: column;
-      }
-      .controls-row select {
-        width: 100%;
+      .stats-bar {
+        grid-template-columns: repeat(3, 1fr);
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- AUTH SCREEN (LOGIN / CREATE ACCOUNT) -->
+    <!-- AUTH SCREEN -->
     <div id="auth-view" class="card">
-      <h1>Roblox Account Vault</h1>
-      <p class="sub">Log in or create a vault account to view your saved Roblox accounts.</p>
+      <h1>LT2 Account Vault</h1>
+      <p class="sub">Local vault strictly for your Lumber Tycoon 2 accounts & save slots.</p>
 
       <div class="tabs">
-        <button id="tab-login" class="tab-btn active" type="button" onclick="switchTab('login')">Login</button>
-        <button id="tab-register" class="tab-btn" type="button" onclick="switchTab('register')">Create Account</button>
+        <button id="tab-login" class="tab-btn active" onclick="switchTab('login')">Login</button>
+        <button id="tab-register" class="tab-btn" onclick="switchTab('register')">Create Vault</button>
       </div>
 
       <div id="auth-error" class="error"></div>
@@ -517,165 +504,176 @@
       <form id="auth-form" onsubmit="handleAuth(event)">
         <div class="form-group">
           <label for="auth-user">Vault Username</label>
-          <input type="text" id="auth-user" required autocomplete="off" placeholder="Enter your username">
+          <input type="text" id="auth-user" required autocomplete="off" placeholder="Enter username">
         </div>
         <div class="form-group">
           <label for="auth-pass">Vault Password</label>
-          <input type="password" id="auth-pass" required placeholder="Enter your password">
+          <input type="password" id="auth-pass" required placeholder="Enter password">
         </div>
         <button type="submit" id="auth-submit" class="btn">Login</button>
       </form>
     </div>
 
-    <!-- VAULT SCREEN (ONLY VISIBLE WHEN LOGGED IN) -->
+    <!-- VAULT SCREEN -->
     <div id="vault-view" class="hidden">
       <div class="header-bar">
         <div>
-          <h2 id="welcome-text">My Accounts</h2>
-          <span class="header-sub">Stored locally in your browser</span>
+          <h2 id="welcome-text">LT2 Vault</h2>
+          <span style="font-size: 0.74rem; color: #94a3b8;">Stored locally in your browser</span>
         </div>
         <div class="header-actions">
-          <button class="btn btn-ghost" type="button" onclick="exportVault()">Export</button>
-          <button class="btn btn-ghost" type="button" onclick="document.getElementById('import-file').click()">Import</button>
-          <input type="file" id="import-file" accept=".json,application/json" class="hidden" onchange="importVault(event)">
-          <button class="btn btn-secondary" type="button" onclick="logout()">Logout</button>
+          <button class="btn btn-secondary" onclick="exportBackup()">Export</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">Import</button>
+          <input type="file" id="import-file" accept=".json" class="hidden" onchange="importBackup(event)">
+          <button class="btn btn-secondary" onclick="logout()">Logout</button>
         </div>
       </div>
 
-      <!-- QUICK STATS BAR -->
+      <!-- STATS BAR -->
       <div class="stats-bar">
-        <div class="stat-pill">
-          <span class="stat-label">Total Accounts</span>
-          <span id="stat-total" class="stat-value">0</span>
+        <div class="stat-box">
+          <div class="stat-label">Accounts</div>
+          <div class="stat-val" id="stat-total-accs">0</div>
         </div>
-        <div class="stat-pill">
-          <span class="stat-label">Combined Robux</span>
-          <span id="stat-robux" class="stat-value robux">R$ 0</span>
+        <div class="stat-box">
+          <div class="stat-label">Used Slots</div>
+          <div class="stat-val" id="stat-used-slots">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Cash</div>
+          <div class="stat-val cash" id="stat-total-cash">$0</div>
         </div>
       </div>
 
-      <!-- TOGGLE BUTTON FOR COLLAPSIBLE FORM -->
-      <div class="form-toggle-row">
-        <button id="toggle-form-btn" class="btn btn-secondary" type="button" onclick="toggleAccountForm()">+ Add Account</button>
-      </div>
-
-      <!-- COLLAPSIBLE ADD / EDIT ROBLOX ACCOUNT CARD -->
-      <div id="account-form-card" class="card hidden">
-        <div class="form-card-header">
-          <h3 id="form-title">Add Roblox Account</h3>
-          <button class="btn btn-ghost" type="button" onclick="closeAccountForm()">Close</button>
+      <!-- ADD / EDIT LT2 ACCOUNT -->
+      <div class="card">
+        <div class="form-toggle-header" onclick="toggleForm()">
+          <h3 id="form-title">+ Add LT2 Account</h3>
+          <button type="button" class="btn btn-secondary" id="form-toggle-btn">Hide</button>
         </div>
-        <form id="account-form" onsubmit="saveRobloxAccount(event)">
+
+        <form id="lt2-form" class="form-body" onsubmit="saveAccount(event)">
+          <input type="hidden" id="edit-id" value="">
+
           <div class="form-row">
             <div class="form-group">
-              <label for="rbx-user">user:</label>
-              <input type="text" id="rbx-user" required autocomplete="off" placeholder="Roblox username">
+              <label for="acc-user">Username</label>
+              <input type="text" id="acc-user" required autocomplete="off" placeholder="Account username">
             </div>
             <div class="form-group">
-              <label for="rbx-pass">Password:</label>
+              <label for="acc-pass">Password</label>
               <div class="input-with-btn">
-                <input type="text" id="rbx-pass" required autocomplete="off" placeholder="Roblox password">
-                <button class="btn btn-secondary" type="button" onclick="generatePassword()" title="Generate strong password">Gen</button>
+                <input type="text" id="acc-pass" required autocomplete="off" placeholder="Password">
+                <button type="button" class="btn btn-secondary" onclick="generatePassword()" title="Generate strong password">Gen</button>
               </div>
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="rbx-tag">Tag / Type</label>
-              <select id="rbx-tag">
+              <label for="acc-role">Role</label>
+              <select id="acc-role">
                 <option value="Main">Main</option>
-                <option value="Alt" selected>Alt</option>
-                <option value="Storage">Storage</option>
-                <option value="Trading">Trading</option>
+                <option value="Storage" selected>Storage</option>
+                <option value="Base">Base</option>
+                <option value="Wood">Wood</option>
+                <option value="Mule">Mule</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="rbx-robux">Robux (Optional)</label>
-              <input type="number" id="rbx-robux" min="0" placeholder="e.g. 500">
+              <label for="acc-cash">LT2 Cash ($)</label>
+              <input type="number" id="acc-cash" min="0" placeholder="e.g. 500000">
             </div>
           </div>
 
           <div class="form-group">
-            <label for="rbx-email">Linked Email / 2FA Note (Optional)</label>
-            <input type="text" id="rbx-email" autocomplete="off" placeholder="e.g. myemail@gmail.com (2FA On)">
+            <label>Slots 1–6 (base / wood / items on each slot)</label>
+            <div class="slots-grid">
+              <div class="slot-input-wrap"><span>S1</span><input type="text" id="slot-1" placeholder="Empty or desc"></div>
+              <div class="slot-input-wrap"><span>S2</span><input type="text" id="slot-2" placeholder="Empty or desc"></div>
+              <div class="slot-input-wrap"><span>S3</span><input type="text" id="slot-3" placeholder="Empty or desc"></div>
+              <div class="slot-input-wrap"><span>S4</span><input type="text" id="slot-4" placeholder="Empty or desc"></div>
+              <div class="slot-input-wrap"><span>S5</span><input type="text" id="slot-5" placeholder="Empty or desc"></div>
+              <div class="slot-input-wrap"><span>S6</span><input type="text" id="slot-6" placeholder="Empty or desc"></div>
+            </div>
           </div>
 
-          <div class="form-group">
-            <label for="rbx-desc">Description / What's on this account</label>
-            <textarea id="rbx-desc" placeholder="e.g. Max level in Blox Fruits, 300k cash in LT2..."></textarea>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="acc-items">Axes / Rare Items (Optional)</label>
+              <input type="text" id="acc-items" placeholder="e.g. 4x Fire, 2x End Times, Alpha">
+            </div>
+            <div class="form-group">
+              <label for="acc-note">Server / Land / 2FA Note</label>
+              <input type="text" id="acc-note" placeholder="e.g. Max land, 2FA on">
+            </div>
           </div>
 
-          <div class="btn-row">
-            <button type="submit" id="save-acc-btn" class="btn">Save Account</button>
-            <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden" onclick="cancelEdit()">Cancel Edit</button>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="acc-desc">General Notes (Optional)</label>
+            <textarea id="acc-desc" placeholder="Extra LT2 notes (phantom/spook wood, eyes, gifts...)"></textarea>
+          </div>
+
+          <div class="form-row">
+            <button type="submit" class="btn" id="form-submit-btn">Save LT2 Account</button>
+            <button type="button" class="btn btn-secondary hidden" id="cancel-edit-btn" onclick="cancelEdit()">Cancel</button>
           </div>
         </form>
       </div>
 
-      <!-- SEARCH + SORT CONTROLS -->
+      <!-- SEARCH & SORT -->
       <div class="controls-row">
-        <input type="text" id="search-input" oninput="renderAccounts()" placeholder="Search username, tag, email, or notes...">
-        <select id="sort-select" onchange="renderAccounts()" aria-label="Sort accounts">
-          <option value="newest">Newest First</option>
-          <option value="name">Username (A–Z)</option>
-          <option value="robux">Highest Robux</option>
+        <input type="text" id="search-input" oninput="renderAccounts()" placeholder="Search user, slot 1-6, axes, notes...">
+        <select id="sort-select" onchange="renderAccounts()">
+          <option value="newest">Newest</option>
+          <option value="cash">Highest Cash</option>
+          <option value="user">User A–Z</option>
         </select>
       </div>
 
-      <!-- TAG FILTER PILLS -->
+      <!-- ROLE FILTER PILLS -->
       <div class="filter-pills" id="filter-pills">
-        <button class="filter-pill active" type="button" data-filter="All">All</button>
-        <button class="filter-pill" type="button" data-filter="Main">Main</button>
-        <button class="filter-pill" type="button" data-filter="Alt">Alt</button>
-        <button class="filter-pill" type="button" data-filter="Storage">Storage</button>
-        <button class="filter-pill" type="button" data-filter="Trading">Trading</button>
+        <button class="pill active" data-filter="All" onclick="setFilter('All')">All</button>
+        <button class="pill" data-filter="Main" onclick="setFilter('Main')">Main</button>
+        <button class="pill" data-filter="Storage" onclick="setFilter('Storage')">Storage</button>
+        <button class="pill" data-filter="Base" onclick="setFilter('Base')">Base</button>
+        <button class="pill" data-filter="Wood" onclick="setFilter('Wood')">Wood</button>
+        <button class="pill" data-filter="Mule" onclick="setFilter('Mule')">Mule</button>
       </div>
 
-      <!-- SAVED ACCOUNTS LIST -->
+      <!-- ACCOUNTS LIST -->
       <div id="accounts-list"></div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast"></div>
 
   <script>
+    const STORAGE_KEY = 'lt2_vault_users';
+    const SESSION_KEY = 'lt2_vault_session';
+
     let authMode = 'login';
     let currentUser = null;
-    let activeTagFilter = 'All';
-    let editingAccountId = null;
-
-    // In-memory visibility set so passwords ALWAYS start hidden on reload or login
-    const visibleAccountIds = new Set();
-
-    // Two-click delete confirmation tracking
-    let pendingDeleteId = null;
-    let pendingDeleteTimer = null;
-
-    let toastTimer = null;
+    let activeFilter = 'All';
+    let visibleIds = new Set(); // In-memory only (always hidden on reload/login)
+    let deleteConfirmId = null;
+    let deleteTimer = null;
+    let formOpen = true;
 
     function getUsers() {
-      try {
-        return JSON.parse(localStorage.getItem('rbx_vault_users') || '{}');
-      } catch {
-        return {};
-      }
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     }
 
     function saveUsers(users) {
-      localStorage.setItem('rbx_vault_users', JSON.stringify(users));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
     }
 
-    function showToast(message, isError = false) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.toggle('error-toast', isError);
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 1800);
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 1800);
     }
 
     async function hashPassword(password) {
@@ -690,7 +688,7 @@
       document.getElementById('auth-error').textContent = '';
       document.getElementById('tab-login').classList.toggle('active', mode === 'login');
       document.getElementById('tab-register').classList.toggle('active', mode === 'register');
-      document.getElementById('auth-submit').textContent = mode === 'login' ? 'Login' : 'Create Account';
+      document.getElementById('auth-submit').textContent = mode === 'login' ? 'Login' : 'Create Vault';
     }
 
     async function handleAuth(e) {
@@ -710,20 +708,15 @@
           errorEl.textContent = 'Username already exists. Please log in.';
           return;
         }
-        users[username] = {
-          passwordHash: passHash,
-          accounts: []
-        };
+        users[username] = { passwordHash: passHash, accounts: [] };
         saveUsers(users);
         loginUser(username);
-        showToast('Vault account created!');
       } else {
         if (!users[username] || users[username].passwordHash !== passHash) {
           errorEl.textContent = 'Invalid username or password.';
           return;
         }
         loginUser(username);
-        showToast('Logged in!');
       }
 
       document.getElementById('auth-form').reset();
@@ -731,293 +724,138 @@
 
     function loginUser(username) {
       currentUser = username;
-      visibleAccountIds.clear();
-      pendingDeleteId = null;
-      editingAccountId = null;
-      activeTagFilter = 'All';
-
-      sessionStorage.setItem('rbx_vault_session', username);
+      visibleIds.clear();
+      sessionStorage.setItem(SESSION_KEY, username);
       document.getElementById('auth-view').classList.add('hidden');
       document.getElementById('vault-view').classList.remove('hidden');
-      document.getElementById('welcome-text').textContent = `${username}'s Roblox Accounts`;
+      document.getElementById('welcome-text').textContent = `${username}'s LT2 Vault`;
 
-      updateFilterPillUI();
-      resetFormUI();
-
-      // Start form collapsed if accounts already exist, expanded if empty
-      const accounts = getUsers()[username]?.accounts || [];
-      if (accounts.length === 0) {
-        openAccountForm();
-      } else {
-        closeAccountForm();
-      }
-
+      const users = getUsers();
+      const hasAccounts = (users[username]?.accounts || []).length > 0;
+      setFormOpen(!hasAccounts);
       renderAccounts();
     }
 
     function logout() {
       currentUser = null;
-      visibleAccountIds.clear();
-      pendingDeleteId = null;
-      editingAccountId = null;
-      clearTimeout(pendingDeleteTimer);
-
-      sessionStorage.removeItem('rbx_vault_session');
+      visibleIds.clear();
+      deleteConfirmId = null;
+      cancelEdit();
+      sessionStorage.removeItem(SESSION_KEY);
       document.getElementById('vault-view').classList.add('hidden');
       document.getElementById('auth-view').classList.remove('hidden');
       document.getElementById('accounts-list').innerHTML = '';
       document.getElementById('search-input').value = '';
     }
 
-    function openAccountForm() {
-      document.getElementById('account-form-card').classList.remove('hidden');
-      document.getElementById('toggle-form-btn').textContent = '− Hide Form';
+    function setFormOpen(open) {
+      formOpen = open;
+      document.getElementById('lt2-form').classList.toggle('hidden', !open);
+      document.getElementById('form-toggle-btn').textContent = open ? 'Hide' : 'Show';
     }
 
-    function closeAccountForm() {
-      document.getElementById('account-form-card').classList.add('hidden');
-      document.getElementById('toggle-form-btn').textContent = '+ Add Account';
-      if (editingAccountId !== null) {
-        resetFormUI();
-      }
+    function toggleForm() {
+      setFormOpen(!formOpen);
     }
 
-    function toggleAccountForm() {
-      const card = document.getElementById('account-form-card');
-      if (card.classList.contains('hidden')) {
-        openAccountForm();
+    function generatePassword() {
+      const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
+      const arr = new Uint32Array(16);
+      crypto.getRandomValues(arr);
+      const pw = Array.from(arr, n => chars[n % chars.length]).join('');
+      document.getElementById('acc-pass').value = pw;
+      showToast('Generated password');
+    }
+
+    function getFormSlots() {
+      return [1, 2, 3, 4, 5, 6].map(i => document.getElementById(`slot-${i}`).value.trim());
+    }
+
+    function setFormSlots(slots) {
+      [1, 2, 3, 4, 5, 6].forEach(i => {
+        document.getElementById(`slot-${i}`).value = (slots && slots[i - 1]) ? slots[i - 1] : '';
+      });
+    }
+
+    function saveAccount(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const editId = document.getElementById('edit-id').value;
+      const entry = {
+        id: editId ? Number(editId) : Date.now(),
+        user: document.getElementById('acc-user').value.trim(),
+        pass: document.getElementById('acc-pass').value,
+        role: document.getElementById('acc-role').value,
+        cash: Number(document.getElementById('acc-cash').value) || 0,
+        slots: getFormSlots(),
+        items: document.getElementById('acc-items').value.trim(),
+        note: document.getElementById('acc-note').value.trim(),
+        desc: document.getElementById('acc-desc').value.trim()
+      };
+
+      const users = getUsers();
+      const list = users[currentUser].accounts;
+
+      if (editId) {
+        const idx = list.findIndex(a => a.id === entry.id);
+        if (idx !== -1) list[idx] = entry;
+        showToast('Account updated');
       } else {
-        closeAccountForm();
+        list.unshift(entry);
+        showToast('Account saved');
       }
+
+      saveUsers(users);
+      cancelEdit();
+      renderAccounts();
     }
 
-    function resetFormUI() {
-      editingAccountId = null;
-      document.getElementById('account-form').reset();
-      document.getElementById('rbx-tag').value = 'Alt';
-      document.getElementById('form-title').textContent = 'Add Roblox Account';
-      document.getElementById('save-acc-btn').textContent = 'Save Account';
-      document.getElementById('cancel-edit-btn').classList.add('hidden');
-    }
-
-    function cancelEdit() {
-      resetFormUI();
-      closeAccountForm();
-    }
-
-    function startEditAccount(id) {
+    function startEdit(id) {
       const users = getUsers();
       const acc = (users[currentUser]?.accounts || []).find(a => a.id === id);
       if (!acc) return;
 
-      editingAccountId = id;
-      document.getElementById('rbx-user').value = acc.user || '';
-      document.getElementById('rbx-pass').value = acc.pass || '';
-      document.getElementById('rbx-tag').value = acc.tag || 'Alt';
-      document.getElementById('rbx-robux').value = acc.robux || '';
-      document.getElementById('rbx-email').value = acc.email || '';
-      document.getElementById('rbx-desc').value = acc.desc || '';
+      document.getElementById('edit-id').value = acc.id;
+      document.getElementById('acc-user').value = acc.user;
+      document.getElementById('acc-pass').value = acc.pass;
+      document.getElementById('acc-role').value = acc.role || 'Storage';
+      document.getElementById('acc-cash').value = acc.cash || '';
+      setFormSlots(acc.slots || []);
+      document.getElementById('acc-items').value = acc.items || '';
+      document.getElementById('acc-note').value = acc.note || '';
+      document.getElementById('acc-desc').value = acc.desc || '';
 
-      document.getElementById('form-title').textContent = 'Edit Roblox Account';
-      document.getElementById('save-acc-btn').textContent = 'Update Account';
+      document.getElementById('form-title').textContent = `Edit: ${acc.user}`;
+      document.getElementById('form-submit-btn').textContent = 'Update Account';
       document.getElementById('cancel-edit-btn').classList.remove('hidden');
-
-      openAccountForm();
-      document.getElementById('account-form-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      setFormOpen(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function generatePassword() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*_-';
-      const length = 16;
-      const randomValues = new Uint32Array(length);
-      crypto.getRandomValues(randomValues);
-      let pass = '';
-      for (let i = 0; i < length; i++) {
-        pass += chars[randomValues[i] % chars.length];
-      }
-      document.getElementById('rbx-pass').value = pass;
-      showToast('Strong password generated!');
+    function cancelEdit() {
+      document.getElementById('lt2-form').reset();
+      document.getElementById('edit-id').value = '';
+      setFormSlots([]);
+      document.getElementById('form-title').textContent = '+ Add LT2 Account';
+      document.getElementById('form-submit-btn').textContent = 'Save LT2 Account';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
     }
 
-    function saveRobloxAccount(e) {
-      e.preventDefault();
-      if (!currentUser) return;
-
-      const rbxUser = document.getElementById('rbx-user').value.trim();
-      const rbxPass = document.getElementById('rbx-pass').value;
-      const rbxTag = document.getElementById('rbx-tag').value;
-      const rbxRobux = document.getElementById('rbx-robux').value.trim();
-      const rbxEmail = document.getElementById('rbx-email').value.trim();
-      const rbxDesc = document.getElementById('rbx-desc').value.trim();
-
-      const users = getUsers();
-      const accounts = users[currentUser].accounts;
-
-      if (editingAccountId !== null) {
-        const idx = accounts.findIndex(a => a.id === editingAccountId);
-        if (idx !== -1) {
-          accounts[idx] = {
-            ...accounts[idx],
-            user: rbxUser,
-            pass: rbxPass,
-            tag: rbxTag,
-            robux: rbxRobux,
-            email: rbxEmail,
-            desc: rbxDesc
-          };
-          saveUsers(users);
-          showToast('Account updated!');
-        }
-        resetFormUI();
-        closeAccountForm();
-      } else {
-        accounts.push({
-          id: Date.now(),
-          user: rbxUser,
-          pass: rbxPass,
-          tag: rbxTag,
-          robux: rbxRobux,
-          email: rbxEmail,
-          desc: rbxDesc
-        });
-        saveUsers(users);
-        resetFormUI();
-        showToast('Account saved!');
-      }
-
+    function setFilter(role) {
+      activeFilter = role;
+      document.querySelectorAll('#filter-pills .pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === role);
+      });
       renderAccounts();
     }
 
-    function toggleVisibility(id) {
-      if (visibleAccountIds.has(id)) {
-        visibleAccountIds.delete(id);
-      } else {
-        visibleAccountIds.add(id);
-      }
-      renderAccounts();
-    }
-
-    function handleDeleteClick(id) {
-      if (pendingDeleteId === id) {
-        clearTimeout(pendingDeleteTimer);
-        pendingDeleteId = null;
-
-        const users = getUsers();
-        users[currentUser].accounts = users[currentUser].accounts.filter(a => a.id !== id);
-        visibleAccountIds.delete(id);
-        saveUsers(users);
-
-        if (editingAccountId === id) {
-          resetFormUI();
-          closeAccountForm();
-        }
-        renderAccounts();
-        showToast('Account deleted');
-      } else {
-        pendingDeleteId = id;
-        renderAccounts();
-        clearTimeout(pendingDeleteTimer);
-        pendingDeleteTimer = setTimeout(() => {
-          pendingDeleteId = null;
-          renderAccounts();
-        }, 3000);
-      }
-    }
-
-    function copyToClipboard(text, label) {
-      const fallbackCopy = () => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(`${label} copied!`);
-        } catch {
-          showToast('Failed to copy', true);
-        }
-        document.body.removeChild(ta);
-      };
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast(`${label} copied!`))
-          .catch(fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-    }
-
-    function exportVault() {
-      if (!currentUser) return;
-      const users = getUsers();
-      const data = {
-        vaultUser: currentUser,
-        exportedAt: new Date().toISOString(),
-        accounts: users[currentUser]?.accounts || []
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `roblox-vault-${currentUser}-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Backup exported!');
-    }
-
-    function importVault(event) {
-      const file = event.target.files[0];
-      if (!file || !currentUser) return;
-
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          const importedAccounts = Array.isArray(parsed) ? parsed : parsed.accounts;
-          if (!Array.isArray(importedAccounts)) {
-            throw new Error('Invalid format');
-          }
-
-          const users = getUsers();
-          const existing = users[currentUser].accounts || [];
-          const existingIds = new Set(existing.map(a => a.id));
-
-          let addedCount = 0;
-          for (const item of importedAccounts) {
-            if (item && item.user && item.pass) {
-              let id = item.id || (Date.now() + addedCount);
-              while (existingIds.has(id)) id++;
-              existingIds.add(id);
-              existing.push({
-                id,
-                user: String(item.user),
-                pass: String(item.pass),
-                tag: String(item.tag || 'Alt'),
-                robux: item.robux !== undefined && item.robux !== null ? String(item.robux) : '',
-                email: item.email ? String(item.email) : '',
-                desc: item.desc ? String(item.desc) : ''
-              });
-              addedCount++;
-            }
-          }
-
-          users[currentUser].accounts = existing;
-          saveUsers(users);
-          renderAccounts();
-          showToast(`Imported ${addedCount} account${addedCount === 1 ? '' : 's'}!`);
-        } catch {
-          showToast('Invalid JSON backup file', true);
-        } finally {
-          event.target.value = '';
-        }
-      };
-      reader.readAsText(file);
+    function formatCash(num) {
+      const n = Number(num) || 0;
+      if (n >= 1_000_000_000) return `$${(n / 1_000_000_000).toFixed(2)}B`;
+      if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(2)}M`;
+      if (n >= 1_000) return `$${(n / 1_000).toFixed(1)}K`;
+      return `$${n.toLocaleString()}`;
     }
 
     function escapeHTML(str) {
@@ -1026,96 +864,97 @@
       }[m]));
     }
 
-    function updateFilterPillUI() {
-      document.querySelectorAll('#filter-pills .filter-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.filter === activeTagFilter);
-      });
-    }
-
     function renderAccounts() {
-      if (!currentUser) return;
-
       const listEl = document.getElementById('accounts-list');
       const query = document.getElementById('search-input').value.toLowerCase().trim();
-      const sortMode = document.getElementById('sort-select').value;
+      const sortBy = document.getElementById('sort-select').value;
       const users = getUsers();
       const allAccounts = users[currentUser]?.accounts || [];
 
-      // Update Quick Stats (based on ALL accounts in vault)
-      document.getElementById('stat-total').textContent = allAccounts.length;
-      const totalRobux = allAccounts.reduce((sum, acc) => sum + (parseInt(acc.robux, 10) || 0), 0);
-      document.getElementById('stat-robux').textContent = `R$ ${totalRobux.toLocaleString()}`;
+      // Update stats across ALL accounts
+      const totalCash = allAccounts.reduce((sum, a) => sum + (Number(a.cash) || 0), 0);
+      const usedSlots = allAccounts.reduce((sum, a) => {
+        const s = Array.isArray(a.slots) ? a.slots : [];
+        return sum + s.filter(x => x && x.trim() !== '').length;
+      }, 0);
+      document.getElementById('stat-total-accs').textContent = allAccounts.length;
+      document.getElementById('stat-used-slots').textContent = `${usedSlots}/${allAccounts.length * 6}`;
+      document.getElementById('stat-total-cash').textContent = formatCash(totalCash);
 
-      // Filter by Tag
-      let accounts = allAccounts.slice();
-      if (activeTagFilter !== 'All') {
-        accounts = accounts.filter(acc => (acc.tag || 'Alt') === activeTagFilter);
+      // Filter
+      let accounts = [...allAccounts];
+      if (activeFilter !== 'All') {
+        accounts = accounts.filter(a => (a.role || 'Storage') === activeFilter);
       }
-
-      // Filter by Search Query
       if (query) {
-        accounts = accounts.filter(acc =>
-          acc.user.toLowerCase().includes(query) ||
-          (acc.tag && acc.tag.toLowerCase().includes(query)) ||
-          (acc.desc && acc.desc.toLowerCase().includes(query)) ||
-          (acc.email && acc.email.toLowerCase().includes(query))
-        );
+        accounts = accounts.filter(a => {
+          const slotText = (a.slots || []).join(' ').toLowerCase();
+          return (
+            a.user.toLowerCase().includes(query) ||
+            (a.role || '').toLowerCase().includes(query) ||
+            (a.items || '').toLowerCase().includes(query) ||
+            (a.note || '').toLowerCase().includes(query) ||
+            (a.desc || '').toLowerCase().includes(query) ||
+            slotText.includes(query)
+          );
+        });
       }
 
       // Sort
-      if (sortMode === 'newest') {
-        accounts.sort((a, b) => (b.id || 0) - (a.id || 0));
-      } else if (sortMode === 'name') {
+      if (sortBy === 'cash') {
+        accounts.sort((a, b) => (Number(b.cash) || 0) - (Number(a.cash) || 0));
+      } else if (sortBy === 'user') {
         accounts.sort((a, b) => a.user.localeCompare(b.user));
-      } else if (sortMode === 'robux') {
-        accounts.sort((a, b) => (parseInt(b.robux, 10) || 0) - (parseInt(a.robux, 10) || 0));
+      } else {
+        accounts.sort((a, b) => (b.id || 0) - (a.id || 0));
       }
 
       if (accounts.length === 0) {
-        const msg = allAccounts.length === 0
-          ? 'No Roblox accounts saved yet. Click "+ Add Account" to start.'
-          : 'No matching accounts found.';
-        listEl.innerHTML = `<div class="empty">${msg}</div>`;
+        listEl.innerHTML = `<div class="empty">${query || activeFilter !== 'All' ? 'No matching LT2 accounts.' : 'No LT2 accounts saved yet.'}</div>`;
         return;
       }
 
       listEl.innerHTML = accounts.map(acc => {
-        const isVisible = visibleAccountIds.has(acc.id);
-        const maskedPass = '•'.repeat(Math.min(acc.pass.length, 16));
-        const displayPass = isVisible ? escapeHTML(acc.pass) : maskedPass;
-        const tagClass = `badge-${(acc.tag || 'alt').toLowerCase()}`;
-        const isConfirmDelete = pendingDeleteId === acc.id;
+        const isVisible = visibleIds.has(acc.id);
+        const displayPass = isVisible ? escapeHTML(acc.pass) : '•'.repeat(Math.min(acc.pass.length, 16));
+        const role = acc.role || 'Storage';
+        const badgeClass = `badge-${role.toLowerCase()}`;
+        const slots = Array.isArray(acc.slots) ? acc.slots : [];
+        const isConfirming = deleteConfirmId === acc.id;
+
+        const slotsHTML = [1, 2, 3, 4, 5, 6].map(i => {
+          const val = (slots[i - 1] || '').trim();
+          return `<div class="slot-chip ${val ? '' : 'empty-slot'}" title="Slot ${i}: ${escapeHTML(val || 'Empty')}"><b>S${i}</b>${val ? escapeHTML(val) : '—'}</div>`;
+        }).join('');
 
         return `
           <div class="acc-item" data-id="${acc.id}">
             <div class="acc-top">
-              <div class="acc-top-left">
-                <span class="badge ${tagClass}">${escapeHTML(acc.tag || 'Alt')}</span>
-                <span class="acc-username" title="${escapeHTML(acc.user)}">${escapeHTML(acc.user)}</span>
+              <div class="acc-title-wrap">
+                <span class="badge ${badgeClass}">${escapeHTML(role)}</span>
+                <span class="acc-username">${escapeHTML(acc.user)}</span>
               </div>
-              ${acc.robux ? `<span class="robux-tag">R$ ${Number(acc.robux).toLocaleString()}</span>` : ''}
+              ${acc.cash ? `<span class="cash-tag">${formatCash(acc.cash)}</span>` : ''}
             </div>
-            <div class="acc-line"><span>Pass:</span> ${displayPass}</div>
-            ${acc.email ? `<div class="acc-meta" title="${escapeHTML(acc.email)}">2FA/Email: ${escapeHTML(acc.email)}</div>` : ''}
-            ${acc.desc ? `<div class="acc-desc" title="${escapeHTML(acc.desc)}">${escapeHTML(acc.desc)}</div>` : ''}
+
+            <div class="acc-pass-row">
+              <div><span class="lbl">Pass:</span> ${displayPass}</div>
+              <button class="btn btn-secondary" data-action="toggle" data-id="${acc.id}">${isVisible ? 'Hide' : 'Show'}</button>
+            </div>
+
+            <div class="acc-slots">${slotsHTML}</div>
+
+            ${acc.items ? `<div class="acc-meta"><strong>Axes/Items:</strong> ${escapeHTML(acc.items)}</div>` : ''}
+            ${acc.note ? `<div class="acc-meta"><strong>Note:</strong> ${escapeHTML(acc.note)}</div>` : ''}
+            ${acc.desc ? `<div class="acc-meta">${escapeHTML(acc.desc)}</div>` : ''}
+
             <div class="acc-actions">
-              <button class="btn btn-secondary" type="button" data-action="toggle" data-id="${acc.id}">
-                ${isVisible ? 'Hide' : 'Show'}
-              </button>
-              <button class="btn btn-secondary" type="button" data-action="copy-user" data-id="${acc.id}">
-                Copy User
-              </button>
-              <button class="btn btn-secondary" type="button" data-action="copy-pass" data-id="${acc.id}">
-                Copy Pass
-              </button>
-              <button class="btn btn-secondary" type="button" data-action="copy-both" data-id="${acc.id}">
-                Copy Both
-              </button>
-              <button class="btn btn-secondary" type="button" data-action="edit" data-id="${acc.id}">
-                Edit
-              </button>
-              <button class="btn btn-danger" type="button" data-action="delete" data-id="${acc.id}">
-                ${isConfirmDelete ? 'Confirm?' : 'Delete'}
+              <button class="btn btn-secondary" data-action="copy-user" data-id="${acc.id}">Copy User</button>
+              <button class="btn btn-secondary" data-action="copy-pass" data-id="${acc.id}">Copy Pass</button>
+              <button class="btn btn-secondary" data-action="copy-both" data-id="${acc.id}">Copy Both</button>
+              <button class="btn btn-secondary" data-action="edit" data-id="${acc.id}">Edit</button>
+              <button class="btn btn-danger ${isConfirming ? 'confirm' : ''}" data-action="delete" data-id="${acc.id}">
+                ${isConfirming ? 'Confirm?' : 'Delete'}
               </button>
             </div>
           </div>
@@ -1123,16 +962,7 @@
       }).join('');
     }
 
-    // Event delegation for filter pills
-    document.getElementById('filter-pills').addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-pill');
-      if (!btn) return;
-      activeTagFilter = btn.dataset.filter;
-      updateFilterPillUI();
-      renderAccounts();
-    });
-
-    // Safe event delegation for account card action buttons
+    // Safe event delegation (avoids inline quote/character breakage)
     document.getElementById('accounts-list').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-action]');
       if (!btn || !currentUser) return;
@@ -1144,22 +974,105 @@
       if (!acc) return;
 
       if (action === 'toggle') {
-        toggleVisibility(id);
+        if (visibleIds.has(id)) visibleIds.delete(id);
+        else visibleIds.add(id);
+        renderAccounts();
       } else if (action === 'copy-user') {
-        copyToClipboard(acc.user, 'Username');
+        navigator.clipboard.writeText(acc.user);
+        showToast('Username copied');
       } else if (action === 'copy-pass') {
-        copyToClipboard(acc.pass, 'Password');
+        navigator.clipboard.writeText(acc.pass);
+        showToast('Password copied');
       } else if (action === 'copy-both') {
-        copyToClipboard(`user: ${acc.user}\nPassword: ${acc.pass}`, 'Credentials');
+        navigator.clipboard.writeText(`user: ${acc.user}\nPassword: ${acc.pass}`);
+        showToast('User & pass copied');
       } else if (action === 'edit') {
-        startEditAccount(id);
+        startEdit(id);
       } else if (action === 'delete') {
-        handleDeleteClick(id);
+        if (deleteConfirmId === id) {
+          users[currentUser].accounts = users[currentUser].accounts.filter(a => a.id !== id);
+          saveUsers(users);
+          visibleIds.delete(id);
+          deleteConfirmId = null;
+          clearTimeout(deleteTimer);
+          showToast('Account deleted');
+          renderAccounts();
+        } else {
+          deleteConfirmId = id;
+          renderAccounts();
+          clearTimeout(deleteTimer);
+          deleteTimer = setTimeout(() => {
+            deleteConfirmId = null;
+            renderAccounts();
+          }, 3000);
+        }
       }
     });
 
+    function exportBackup() {
+      if (!currentUser) return;
+      const users = getUsers();
+      const data = {
+        app: 'LT2 Account Vault',
+        exportedAt: new Date().toISOString(),
+        accounts: users[currentUser]?.accounts || []
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lt2-vault-${currentUser}-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported');
+    }
+
+    async function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file || !currentUser) return;
+
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const incoming = Array.isArray(parsed) ? parsed : parsed.accounts;
+        if (!Array.isArray(incoming)) throw new Error('Invalid format');
+
+        const users = getUsers();
+        const existing = users[currentUser].accounts || [];
+        const existingUsers = new Set(existing.map(a => a.user.toLowerCase()));
+        let added = 0;
+
+        incoming.forEach(item => {
+          if (!item || !item.user || !item.pass) return;
+          if (existingUsers.has(item.user.toLowerCase())) return;
+          existing.push({
+            id: item.id || Date.now() + Math.floor(Math.random() * 10000),
+            user: String(item.user),
+            pass: String(item.pass),
+            role: item.role || 'Storage',
+            cash: Number(item.cash) || 0,
+            slots: Array.isArray(item.slots) ? item.slots.slice(0, 6) : ['', '', '', '', '', ''],
+            items: item.items || '',
+            note: item.note || '',
+            desc: item.desc || ''
+          });
+          existingUsers.add(item.user.toLowerCase());
+          added++;
+        });
+
+        users[currentUser].accounts = existing;
+        saveUsers(users);
+        renderAccounts();
+        showToast(`Imported ${added} new account${added === 1 ? '' : 's'}`);
+      } catch {
+        showToast('Invalid backup file');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
-      const savedSession = sessionStorage.getItem('rbx_vault_session');
+      const savedSession = sessionStorage.getItem(SESSION_KEY);
       const users = getUsers();
       if (savedSession && users[savedSession]) {
         loginUser(savedSession);
@@ -1168,4 +1081,3 @@
   </script>
 </body>
 </html>
-``` 
