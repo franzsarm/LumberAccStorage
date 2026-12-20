@@ -135,6 +135,11 @@
       background-color: #b45309;
     }
 
+    button.btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     button.btn-secondary {
       background-color: #2d3139;
       color: #e2e8f0;
@@ -142,6 +147,9 @@
       font-size: 0.76rem;
       width: auto;
       font-weight: 500;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
     }
 
     button.btn-secondary:hover {
@@ -155,6 +163,9 @@
       font-size: 0.76rem;
       width: auto;
       font-weight: 500;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
     }
 
     button.btn-danger:hover {
@@ -492,23 +503,23 @@
     <!-- AUTH SCREEN -->
     <div id="auth-view" class="card">
       <h1>LT2 Account Vault</h1>
-      <p class="sub">Local vault strictly for your Lumber Tycoon 2 accounts & save slots.</p>
+      <p class="sub">Cloud-synced vault (with local backup) for your Lumber Tycoon 2 accounts &amp; save slots.</p>
 
       <div class="tabs">
-        <button id="tab-login" class="tab-btn active" onclick="switchTab('login')">Login</button>
-        <button id="tab-register" class="tab-btn" onclick="switchTab('register')">Create Vault</button>
+        <button type="button" id="tab-login" class="tab-btn active">Login</button>
+        <button type="button" id="tab-register" class="tab-btn">Create Vault</button>
       </div>
 
       <div id="auth-error" class="error"></div>
 
-      <form id="auth-form" onsubmit="handleAuth(event)">
+      <form id="auth-form">
         <div class="form-group">
           <label for="auth-user">Vault Username</label>
-          <input type="text" id="auth-user" required autocomplete="off" placeholder="Enter username">
+          <input type="text" id="auth-user" required autocomplete="username" placeholder="Enter username">
         </div>
         <div class="form-group">
           <label for="auth-pass">Vault Password</label>
-          <input type="password" id="auth-pass" required placeholder="Enter password">
+          <input type="password" id="auth-pass" required autocomplete="current-password" placeholder="Enter password (6+ chars)">
         </div>
         <button type="submit" id="auth-submit" class="btn">Login</button>
       </form>
@@ -519,13 +530,13 @@
       <div class="header-bar">
         <div>
           <h2 id="welcome-text">LT2 Vault</h2>
-          <span style="font-size: 0.74rem; color: #94a3b8;">Stored locally in your browser</span>
+          <span id="sync-status" style="font-size: 0.74rem; color: #94a3b8;">Synced with Firestore</span>
         </div>
         <div class="header-actions">
-          <button class="btn btn-secondary" onclick="exportBackup()">Export</button>
-          <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">Import</button>
-          <input type="file" id="import-file" accept=".json" class="hidden" onchange="importBackup(event)">
-          <button class="btn btn-secondary" onclick="logout()">Logout</button>
+          <button type="button" class="btn btn-secondary" id="export-btn">Export</button>
+          <button type="button" class="btn btn-secondary" id="import-btn">Import</button>
+          <input type="file" id="import-file" accept=".json" class="hidden">
+          <button type="button" class="btn btn-secondary" id="logout-btn">Logout</button>
         </div>
       </div>
 
@@ -547,12 +558,12 @@
 
       <!-- ADD / EDIT LT2 ACCOUNT -->
       <div class="card">
-        <div class="form-toggle-header" onclick="toggleForm()">
+        <div class="form-toggle-header" id="form-toggle-header">
           <h3 id="form-title">+ Add LT2 Account</h3>
           <button type="button" class="btn btn-secondary" id="form-toggle-btn">Hide</button>
         </div>
 
-        <form id="lt2-form" class="form-body" onsubmit="saveAccount(event)">
+        <form id="lt2-form" class="form-body">
           <input type="hidden" id="edit-id" value="">
 
           <div class="form-row">
@@ -564,7 +575,7 @@
               <label for="acc-pass">Password</label>
               <div class="input-with-btn">
                 <input type="text" id="acc-pass" required autocomplete="off" placeholder="Password">
-                <button type="button" class="btn btn-secondary" onclick="generatePassword()" title="Generate strong password">Gen</button>
+                <button type="button" class="btn btn-secondary" id="gen-pass-btn" title="Generate strong password">Gen</button>
               </div>
             </div>
           </div>
@@ -616,15 +627,15 @@
 
           <div class="form-row">
             <button type="submit" class="btn" id="form-submit-btn">Save LT2 Account</button>
-            <button type="button" class="btn btn-secondary hidden" id="cancel-edit-btn" onclick="cancelEdit()">Cancel</button>
+            <button type="button" class="btn btn-secondary hidden" id="cancel-edit-btn">Cancel</button>
           </div>
         </form>
       </div>
 
       <!-- SEARCH & SORT -->
       <div class="controls-row">
-        <input type="text" id="search-input" oninput="renderAccounts()" placeholder="Search user, slot 1-6, axes, notes...">
-        <select id="sort-select" onchange="renderAccounts()">
+        <input type="text" id="search-input" placeholder="Search user, slot 1-6, axes, notes...">
+        <select id="sort-select">
           <option value="newest">Newest</option>
           <option value="cash">Highest Cash</option>
           <option value="user">User A–Z</option>
@@ -633,12 +644,12 @@
 
       <!-- ROLE FILTER PILLS -->
       <div class="filter-pills" id="filter-pills">
-        <button class="pill active" data-filter="All" onclick="setFilter('All')">All</button>
-        <button class="pill" data-filter="Main" onclick="setFilter('Main')">Main</button>
-        <button class="pill" data-filter="Storage" onclick="setFilter('Storage')">Storage</button>
-        <button class="pill" data-filter="Base" onclick="setFilter('Base')">Base</button>
-        <button class="pill" data-filter="Wood" onclick="setFilter('Wood')">Wood</button>
-        <button class="pill" data-filter="Mule" onclick="setFilter('Mule')">Mule</button>
+        <button type="button" class="pill active" data-filter="All">All</button>
+        <button type="button" class="pill" data-filter="Main">Main</button>
+        <button type="button" class="pill" data-filter="Storage">Storage</button>
+        <button type="button" class="pill" data-filter="Base">Base</button>
+        <button type="button" class="pill" data-filter="Wood">Wood</button>
+        <button type="button" class="pill" data-filter="Mule">Mule</button>
       </div>
 
       <!-- ACCOUNTS LIST -->
@@ -648,204 +659,267 @@
 
   <div id="toast" class="toast"></div>
 
-  <script>
-    const STORAGE_KEY = 'lt2_vault_users';
-    const SESSION_KEY = 'lt2_vault_session';
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    let authMode = 'login';
+    const firebaseConfig = {
+      apiKey: "AIzaSyAJBofaCk5NQnLU7X251FfMEiC5kkiC19I",
+      authDomain: "lt2accvault.firebaseapp.com",
+      projectId: "lt2accvault",
+      storageBucket: "lt2accvault.firebasestorage.app",
+      messagingSenderId: "722106374344",
+      appId: "1:722106374344:web:30c56d849733bb3d90adfd",
+      measurementId: "G-3RQ232GSPJ"
+    };[span_1](start_span)[span_1](end_span)
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const CACHE_KEY = "lt2_vault_cache_v1";
+    const LEGACY_STORAGE_KEY = "lt2_vault_users";
+
+    let authMode = "login";
     let currentUser = null;
-    let activeFilter = 'All';
+    let currentUid = null;
+    let accounts = [];
+    let activeFilter = "All";
     let visibleIds = new Set(); // In-memory only (always hidden on reload/login)
     let deleteConfirmId = null;
     let deleteTimer = null;
     let formOpen = true;
+    let authBusy = false;
 
-    function getUsers() {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const toEmail = (u) => `${u.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "")}@lt2quote.local`;
+
+    function getCache() {
+      try {
+        return JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
+      } catch {
+        return {};
+      }
     }
 
-    function saveUsers(users) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+    function saveCache(uid, list) {
+      if (!uid) return;
+      try {
+        const cache = getCache();
+        cache[uid] = list;
+        localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+      } catch {}
+    }
+
+    function setSyncStatus(text, isError = false) {
+      const el = document.getElementById("sync-status");
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = isError ? "#f87171" : "#94a3b8";
     }
 
     function showToast(msg) {
-      const el = document.getElementById('toast');
+      const el = document.getElementById("toast");
       el.textContent = msg;
-      el.classList.add('show');
+      el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('show'), 1800);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
-    async function hashPassword(password) {
-      const msgBuffer = new TextEncoder().encode(password);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    function normalizeAccount(item) {
+      const slots = Array.isArray(item.slots) ? item.slots.slice(0, 6).map((s) => String(s || "")) : ["", "", "", "", "", ""];
+      while (slots.length < 6) slots.push("");
+      return {
+        id: Number(item.id) || Date.now() + Math.floor(Math.random() * 10000),
+        user: String(item.user || ""),
+        pass: String(item.pass || ""),
+        role: item.role || "Storage",
+        cash: Number(item.cash) || 0,
+        slots,
+        items: String(item.items || ""),
+        note: String(item.note || ""),
+        desc: String(item.desc || "")
+      };
+    }
+
+    async function syncAccountsToCloud(nextAccounts) {
+      accounts = nextAccounts.map(normalizeAccount);
+      if (currentUid) {
+        saveCache(currentUid, accounts);
+        try {
+          setSyncStatus("Syncing...");
+          await setDoc(doc(db, "users", currentUid), { accounts }, { merge: true });
+          setSyncStatus("Synced with Firestore");
+        } catch {
+          setSyncStatus("Sync failed — cached locally", true);
+          showToast("Sync failed — check connection");
+        }
+      }
     }
 
     function switchTab(mode) {
       authMode = mode;
-      document.getElementById('auth-error').textContent = '';
-      document.getElementById('tab-login').classList.toggle('active', mode === 'login');
-      document.getElementById('tab-register').classList.toggle('active', mode === 'register');
-      document.getElementById('auth-submit').textContent = mode === 'login' ? 'Login' : 'Create Vault';
+      document.getElementById("auth-error").textContent = "";
+      document.getElementById("tab-login").classList.toggle("active", mode === "login");
+      document.getElementById("tab-register").classList.toggle("active", mode === "register");
+      document.getElementById("auth-submit").textContent = mode === "login" ? "Login" : "Create Vault";
+      document.getElementById("auth-pass").autocomplete = mode === "register" ? "new-password" : "current-password";
     }
 
     async function handleAuth(e) {
       e.preventDefault();
-      const username = document.getElementById('auth-user').value.trim();
-      const password = document.getElementById('auth-pass').value;
-      const errorEl = document.getElementById('auth-error');
-      errorEl.textContent = '';
+      if (authBusy) return;
+      const username = document.getElementById("auth-user").value.trim().toLowerCase();
+      const password = document.getElementById("auth-pass").value;
+      const errorEl = document.getElementById("auth-error");
+      errorEl.textContent = "";
 
-      if (!username || !password) return;
-
-      const users = getUsers();
-      const passHash = await hashPassword(password);
-
-      if (authMode === 'register') {
-        if (users[username]) {
-          errorEl.textContent = 'Username already exists. Please log in.';
-          return;
-        }
-        users[username] = { passwordHash: passHash, accounts: [] };
-        saveUsers(users);
-        loginUser(username);
-      } else {
-        if (!users[username] || users[username].passwordHash !== passHash) {
-          errorEl.textContent = 'Invalid username or password.';
-          return;
-        }
-        loginUser(username);
+      if (username.length < 2) {
+        errorEl.textContent = "Username must be at least 2 characters.";
+        return;
+      }
+      if (password.length < 6) {
+        errorEl.textContent = "Password must be at least 6 characters.";
+        return;
       }
 
-      document.getElementById('auth-form').reset();
+      authBusy = true;
+      const submitBtn = document.getElementById("auth-submit");
+      submitBtn.disabled = true;
+
+      try {
+        if (authMode === "register") {
+          await createUserWithEmailAndPassword(auth, toEmail(username), password);
+          showToast(`Vault created for ${username}`);
+        } else {
+          await signInWithEmailAndPassword(auth, toEmail(username), password);
+          showToast(`Welcome, ${username}`);
+        }
+        document.getElementById("auth-form").reset();
+      } catch (err) {
+        if (err.code === "auth/email-already-in-use") {
+          errorEl.textContent = "That vault username already exists. Try logging in.";
+        } else if (err.code === "auth/invalid-credential") {
+          errorEl.textContent = "Invalid vault username or password.";
+        } else {
+          errorEl.textContent = err.message || "Authentication failed.";
+        }
+      } finally {
+        authBusy = false;
+        submitBtn.disabled = false;
+      }
     }
 
-    function loginUser(username) {
-      currentUser = username;
-      visibleIds.clear();
-      sessionStorage.setItem(SESSION_KEY, username);
-      document.getElementById('auth-view').classList.add('hidden');
-      document.getElementById('vault-view').classList.remove('hidden');
-      document.getElementById('welcome-text').textContent = `${username}'s LT2 Vault`;
-
-      const users = getUsers();
-      const hasAccounts = (users[username]?.accounts || []).length > 0;
-      setFormOpen(!hasAccounts);
-      renderAccounts();
-    }
-
-    function logout() {
-      currentUser = null;
+    async function logout() {
       visibleIds.clear();
       deleteConfirmId = null;
       cancelEdit();
-      sessionStorage.removeItem(SESSION_KEY);
-      document.getElementById('vault-view').classList.add('hidden');
-      document.getElementById('auth-view').classList.remove('hidden');
-      document.getElementById('accounts-list').innerHTML = '';
-      document.getElementById('search-input').value = '';
+      await signOut(auth);
+      showToast("Logged out");
     }
 
     function setFormOpen(open) {
       formOpen = open;
-      document.getElementById('lt2-form').classList.toggle('hidden', !open);
-      document.getElementById('form-toggle-btn').textContent = open ? 'Hide' : 'Show';
-    }
-
-    function toggleForm() {
-      setFormOpen(!formOpen);
+      document.getElementById("lt2-form").classList.toggle("hidden", !open);
+      document.getElementById("form-toggle-btn").textContent = open ? "Hide" : "Show";
     }
 
     function generatePassword() {
-      const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
+      const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
       const arr = new Uint32Array(16);
       crypto.getRandomValues(arr);
-      const pw = Array.from(arr, n => chars[n % chars.length]).join('');
-      document.getElementById('acc-pass').value = pw;
-      showToast('Generated password');
+      const pw = Array.from(arr, (n) => chars[n % chars.length]).join("");
+      document.getElementById("acc-pass").value = pw;
+      showToast("Generated password");
     }
 
     function getFormSlots() {
-      return [1, 2, 3, 4, 5, 6].map(i => document.getElementById(`slot-${i}`).value.trim());
+      return [1, 2, 3, 4, 5, 6].map((i) => document.getElementById(`slot-${i}`).value.trim());
     }
 
     function setFormSlots(slots) {
-      [1, 2, 3, 4, 5, 6].forEach(i => {
-        document.getElementById(`slot-${i}`).value = (slots && slots[i - 1]) ? slots[i - 1] : '';
+      [1, 2, 3, 4, 5, 6].forEach((i) => {
+        document.getElementById(`slot-${i}`).value = slots && slots[i - 1] ? slots[i - 1] : "";
       });
     }
 
-    function saveAccount(e) {
+    async function saveAccount(e) {
       e.preventDefault();
-      if (!currentUser) return;
+      if (!currentUid) return;
 
-      const editId = document.getElementById('edit-id').value;
-      const entry = {
+      const editId = document.getElementById("edit-id").value;
+      const entry = normalizeAccount({
         id: editId ? Number(editId) : Date.now(),
-        user: document.getElementById('acc-user').value.trim(),
-        pass: document.getElementById('acc-pass').value,
-        role: document.getElementById('acc-role').value,
-        cash: Number(document.getElementById('acc-cash').value) || 0,
+        user: document.getElementById("acc-user").value.trim(),
+        pass: document.getElementById("acc-pass").value,
+        role: document.getElementById("acc-role").value,
+        cash: Number(document.getElementById("acc-cash").value) || 0,
         slots: getFormSlots(),
-        items: document.getElementById('acc-items').value.trim(),
-        note: document.getElementById('acc-note').value.trim(),
-        desc: document.getElementById('acc-desc').value.trim()
-      };
+        items: document.getElementById("acc-items").value.trim(),
+        note: document.getElementById("acc-note").value.trim(),
+        desc: document.getElementById("acc-desc").value.trim()
+      });
 
-      const users = getUsers();
-      const list = users[currentUser].accounts;
-
+      const next = [...accounts];
       if (editId) {
-        const idx = list.findIndex(a => a.id === entry.id);
-        if (idx !== -1) list[idx] = entry;
-        showToast('Account updated');
+        const idx = next.findIndex((a) => a.id === entry.id);
+        if (idx !== -1) next[idx] = entry;
+        showToast("Account updated");
       } else {
-        list.unshift(entry);
-        showToast('Account saved');
+        next.unshift(entry);
+        showToast("Account saved");
       }
 
-      saveUsers(users);
       cancelEdit();
+      await syncAccountsToCloud(next);
       renderAccounts();
     }
 
     function startEdit(id) {
-      const users = getUsers();
-      const acc = (users[currentUser]?.accounts || []).find(a => a.id === id);
+      const acc = accounts.find((a) => a.id === id);
       if (!acc) return;
 
-      document.getElementById('edit-id').value = acc.id;
-      document.getElementById('acc-user').value = acc.user;
-      document.getElementById('acc-pass').value = acc.pass;
-      document.getElementById('acc-role').value = acc.role || 'Storage';
-      document.getElementById('acc-cash').value = acc.cash || '';
+      document.getElementById("edit-id").value = acc.id;
+      document.getElementById("acc-user").value = acc.user;
+      document.getElementById("acc-pass").value = acc.pass;
+      document.getElementById("acc-role").value = acc.role || "Storage";
+      document.getElementById("acc-cash").value = acc.cash || "";
       setFormSlots(acc.slots || []);
-      document.getElementById('acc-items').value = acc.items || '';
-      document.getElementById('acc-note').value = acc.note || '';
-      document.getElementById('acc-desc').value = acc.desc || '';
+      document.getElementById("acc-items").value = acc.items || "";
+      document.getElementById("acc-note").value = acc.note || "";
+      document.getElementById("acc-desc").value = acc.desc || "";
 
-      document.getElementById('form-title').textContent = `Edit: ${acc.user}`;
-      document.getElementById('form-submit-btn').textContent = 'Update Account';
-      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      document.getElementById("form-title").textContent = `Edit: ${acc.user}`;
+      document.getElementById("form-submit-btn").textContent = "Update Account";
+      document.getElementById("cancel-edit-btn").classList.remove("hidden");
       setFormOpen(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function cancelEdit() {
-      document.getElementById('lt2-form').reset();
-      document.getElementById('edit-id').value = '';
+      document.getElementById("lt2-form").reset();
+      document.getElementById("edit-id").value = "";
       setFormSlots([]);
-      document.getElementById('form-title').textContent = '+ Add LT2 Account';
-      document.getElementById('form-submit-btn').textContent = 'Save LT2 Account';
-      document.getElementById('cancel-edit-btn').classList.add('hidden');
+      document.getElementById("form-title").textContent = "+ Add LT2 Account";
+      document.getElementById("form-submit-btn").textContent = "Save LT2 Account";
+      document.getElementById("cancel-edit-btn").classList.add("hidden");
     }
 
     function setFilter(role) {
       activeFilter = role;
-      document.querySelectorAll('#filter-pills .pill').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.filter === role);
+      document.querySelectorAll("#filter-pills .pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === role);
       });
       renderAccounts();
     }
@@ -859,73 +933,69 @@
     }
 
     function escapeHTML(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
 
     function renderAccounts() {
-      const listEl = document.getElementById('accounts-list');
-      const query = document.getElementById('search-input').value.toLowerCase().trim();
-      const sortBy = document.getElementById('sort-select').value;
-      const users = getUsers();
-      const allAccounts = users[currentUser]?.accounts || [];
+      const listEl = document.getElementById("accounts-list");
+      const query = document.getElementById("search-input").value.toLowerCase().trim();
+      const sortBy = document.getElementById("sort-select").value;
+      const allAccounts = accounts;
 
-      // Update stats across ALL accounts
       const totalCash = allAccounts.reduce((sum, a) => sum + (Number(a.cash) || 0), 0);
       const usedSlots = allAccounts.reduce((sum, a) => {
         const s = Array.isArray(a.slots) ? a.slots : [];
-        return sum + s.filter(x => x && x.trim() !== '').length;
+        return sum + s.filter((x) => x && x.trim() !== "").length;
       }, 0);
-      document.getElementById('stat-total-accs').textContent = allAccounts.length;
-      document.getElementById('stat-used-slots').textContent = `${usedSlots}/${allAccounts.length * 6}`;
-      document.getElementById('stat-total-cash').textContent = formatCash(totalCash);
+      document.getElementById("stat-total-accs").textContent = allAccounts.length;
+      document.getElementById("stat-used-slots").textContent = `${usedSlots}/${allAccounts.length * 6}`;
+      document.getElementById("stat-total-cash").textContent = formatCash(totalCash);
 
-      // Filter
-      let accounts = [...allAccounts];
-      if (activeFilter !== 'All') {
-        accounts = accounts.filter(a => (a.role || 'Storage') === activeFilter);
+      let filtered = [...allAccounts];
+      if (activeFilter !== "All") {
+        filtered = filtered.filter((a) => (a.role || "Storage") === activeFilter);
       }
       if (query) {
-        accounts = accounts.filter(a => {
-          const slotText = (a.slots || []).join(' ').toLowerCase();
+        filtered = filtered.filter((a) => {
+          const slotText = (a.slots || []).join(" ").toLowerCase();
           return (
             a.user.toLowerCase().includes(query) ||
-            (a.role || '').toLowerCase().includes(query) ||
-            (a.items || '').toLowerCase().includes(query) ||
-            (a.note || '').toLowerCase().includes(query) ||
-            (a.desc || '').toLowerCase().includes(query) ||
+            (a.role || "").toLowerCase().includes(query) ||
+            (a.items || "").toLowerCase().includes(query) ||
+            (a.note || "").toLowerCase().includes(query) ||
+            (a.desc || "").toLowerCase().includes(query) ||
             slotText.includes(query)
           );
         });
       }
 
-      // Sort
-      if (sortBy === 'cash') {
-        accounts.sort((a, b) => (Number(b.cash) || 0) - (Number(a.cash) || 0));
-      } else if (sortBy === 'user') {
-        accounts.sort((a, b) => a.user.localeCompare(b.user));
+      if (sortBy === "cash") {
+        filtered.sort((a, b) => (Number(b.cash) || 0) - (Number(a.cash) || 0));
+      } else if (sortBy === "user") {
+        filtered.sort((a, b) => a.user.localeCompare(b.user));
       } else {
-        accounts.sort((a, b) => (b.id || 0) - (a.id || 0));
+        filtered.sort((a, b) => (b.id || 0) - (a.id || 0));
       }
 
-      if (accounts.length === 0) {
-        listEl.innerHTML = `<div class="empty">${query || activeFilter !== 'All' ? 'No matching LT2 accounts.' : 'No LT2 accounts saved yet.'}</div>`;
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty">${query || activeFilter !== "All" ? "No matching LT2 accounts." : "No LT2 accounts saved yet."}</div>`;
         return;
       }
 
-      listEl.innerHTML = accounts.map(acc => {
+      listEl.innerHTML = filtered.map((acc) => {
         const isVisible = visibleIds.has(acc.id);
-        const displayPass = isVisible ? escapeHTML(acc.pass) : '•'.repeat(Math.min(acc.pass.length, 16));
-        const role = acc.role || 'Storage';
+        const displayPass = isVisible ? escapeHTML(acc.pass) : "•".repeat(Math.min(acc.pass.length, 16));
+        const role = acc.role || "Storage";
         const badgeClass = `badge-${role.toLowerCase()}`;
         const slots = Array.isArray(acc.slots) ? acc.slots : [];
         const isConfirming = deleteConfirmId === acc.id;
 
-        const slotsHTML = [1, 2, 3, 4, 5, 6].map(i => {
-          const val = (slots[i - 1] || '').trim();
-          return `<div class="slot-chip ${val ? '' : 'empty-slot'}" title="Slot ${i}: ${escapeHTML(val || 'Empty')}"><b>S${i}</b>${val ? escapeHTML(val) : '—'}</div>`;
-        }).join('');
+        const slotsHTML = [1, 2, 3, 4, 5, 6].map((i) => {
+          const val = (slots[i - 1] || "").trim();
+          return `<div class="slot-chip ${val ? "" : "empty-slot"}" title="Slot ${i}: ${escapeHTML(val || "Empty")}"><b>S${i}</b>${val ? escapeHTML(val) : "—"}</div>`;
+        }).join("");
 
         return `
           <div class="acc-item" data-id="${acc.id}">
@@ -934,68 +1004,142 @@
                 <span class="badge ${badgeClass}">${escapeHTML(role)}</span>
                 <span class="acc-username">${escapeHTML(acc.user)}</span>
               </div>
-              ${acc.cash ? `<span class="cash-tag">${formatCash(acc.cash)}</span>` : ''}
+              ${acc.cash ? `<span class="cash-tag">${formatCash(acc.cash)}</span>` : ""}
             </div>
 
             <div class="acc-pass-row">
               <div><span class="lbl">Pass:</span> ${displayPass}</div>
-              <button class="btn btn-secondary" data-action="toggle" data-id="${acc.id}">${isVisible ? 'Hide' : 'Show'}</button>
+              <button type="button" class="btn btn-secondary" data-action="toggle" data-id="${acc.id}">${isVisible ? "Hide" : "Show"}</button>
             </div>
 
             <div class="acc-slots">${slotsHTML}</div>
 
-            ${acc.items ? `<div class="acc-meta"><strong>Axes/Items:</strong> ${escapeHTML(acc.items)}</div>` : ''}
-            ${acc.note ? `<div class="acc-meta"><strong>Note:</strong> ${escapeHTML(acc.note)}</div>` : ''}
-            ${acc.desc ? `<div class="acc-meta">${escapeHTML(acc.desc)}</div>` : ''}
+            ${acc.items ? `<div class="acc-meta"><strong>Axes/Items:</strong> ${escapeHTML(acc.items)}</div>` : ""}
+            ${acc.note ? `<div class="acc-meta"><strong>Note:</strong> ${escapeHTML(acc.note)}</div>` : ""}
+            ${acc.desc ? `<div class="acc-meta">${escapeHTML(acc.desc)}</div>` : ""}
 
             <div class="acc-actions">
-              <button class="btn btn-secondary" data-action="copy-user" data-id="${acc.id}">Copy User</button>
-              <button class="btn btn-secondary" data-action="copy-pass" data-id="${acc.id}">Copy Pass</button>
-              <button class="btn btn-secondary" data-action="copy-both" data-id="${acc.id}">Copy Both</button>
-              <button class="btn btn-secondary" data-action="edit" data-id="${acc.id}">Edit</button>
-              <button class="btn btn-danger ${isConfirming ? 'confirm' : ''}" data-action="delete" data-id="${acc.id}">
-                ${isConfirming ? 'Confirm?' : 'Delete'}
+              <button type="button" class="btn btn-secondary" data-action="copy-user" data-id="${acc.id}">Copy User</button>
+              <button type="button" class="btn btn-secondary" data-action="copy-pass" data-id="${acc.id}">Copy Pass</button>
+              <button type="button" class="btn btn-secondary" data-action="copy-both" data-id="${acc.id}">Copy Both</button>
+              <button type="button" class="btn btn-secondary" data-action="edit" data-id="${acc.id}">Edit</button>
+              <button type="button" class="btn btn-danger ${isConfirming ? "confirm" : ""}" data-action="delete" data-id="${acc.id}">
+                ${isConfirming ? "Confirm?" : "Delete"}
               </button>
             </div>
           </div>
         `;
-      }).join('');
+      }).join("");
     }
 
-    // Safe event delegation (avoids inline quote/character breakage)
-    document.getElementById('accounts-list').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-action]');
-      if (!btn || !currentUser) return;
+    function exportBackup() {
+      if (!currentUser) return;
+      const data = {
+        app: "LT2 Account Vault",
+        vaultName: currentUser,
+        exportedAt: new Date().toISOString(),
+        accounts
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `lt2-vault-${currentUser}-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup exported");
+    }
+
+    async function importBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file || !currentUid) return;
+
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        let incoming = Array.isArray(parsed) ? parsed : parsed.accounts;
+
+        // Support legacy localStorage export objects if someone drops one in
+        if (!Array.isArray(incoming) && parsed && typeof parsed === "object" && parsed[LEGACY_STORAGE_KEY]) {
+          const firstKey = Object.keys(parsed[LEGACY_STORAGE_KEY])[0];
+          incoming = parsed[LEGACY_STORAGE_KEY][firstKey]?.accounts;
+        }
+        if (!Array.isArray(incoming)) throw new Error("Invalid format");
+
+        const existing = [...accounts];
+        const existingUsers = new Set(existing.map((a) => a.user.toLowerCase()));
+        let addedCount = 0;
+
+        incoming.forEach((item) => {
+          if (!item || !item.user || !item.pass) return;
+          if (existingUsers.has(String(item.user).toLowerCase())) return;
+          existing.push(normalizeAccount(item));
+          existingUsers.add(String(item.user).toLowerCase());
+          addedCount++;
+        });
+
+        await syncAccountsToCloud(existing);
+        renderAccounts();
+        showToast(`Imported ${addedCount} new account${addedCount === 1 ? "" : "s"}`);
+      } catch {
+        showToast("Invalid backup file");
+      } finally {
+        event.target.value = "";
+      }
+    }
+
+    // Event bindings
+    document.getElementById("tab-login").addEventListener("click", () => switchTab("login"));
+    document.getElementById("tab-register").addEventListener("click", () => switchTab("register"));
+    document.getElementById("auth-form").addEventListener("submit", handleAuth);
+    document.getElementById("logout-btn").addEventListener("click", logout);
+    document.getElementById("export-btn").addEventListener("click", exportBackup);
+    document.getElementById("import-btn").addEventListener("click", () => document.getElementById("import-file").click());
+    document.getElementById("import-file").addEventListener("change", importBackup);
+    document.getElementById("form-toggle-header").addEventListener("click", () => setFormOpen(!formOpen));
+    document.getElementById("lt2-form").addEventListener("submit", saveAccount);
+    document.getElementById("cancel-edit-btn").addEventListener("click", cancelEdit);
+    document.getElementById("gen-pass-btn").addEventListener("click", generatePassword);
+    document.getElementById("search-input").addEventListener("input", renderAccounts);
+    document.getElementById("sort-select").addEventListener("change", renderAccounts);
+
+    document.getElementById("filter-pills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill[data-filter]");
+      if (btn) setFilter(btn.dataset.filter);
+    });
+
+    document.getElementById("accounts-list").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn || !currentUid) return;
 
       const action = btn.dataset.action;
       const id = Number(btn.dataset.id);
-      const users = getUsers();
-      const acc = (users[currentUser]?.accounts || []).find(a => a.id === id);
+      const acc = accounts.find((a) => a.id === id);
       if (!acc) return;
 
-      if (action === 'toggle') {
+      if (action === "toggle") {
         if (visibleIds.has(id)) visibleIds.delete(id);
         else visibleIds.add(id);
         renderAccounts();
-      } else if (action === 'copy-user') {
-        navigator.clipboard.writeText(acc.user);
-        showToast('Username copied');
-      } else if (action === 'copy-pass') {
-        navigator.clipboard.writeText(acc.pass);
-        showToast('Password copied');
-      } else if (action === 'copy-both') {
-        navigator.clipboard.writeText(`user: ${acc.user}\nPassword: ${acc.pass}`);
-        showToast('User & pass copied');
-      } else if (action === 'edit') {
+      } else if (action === "copy-user") {
+        navigator.clipboard?.writeText(acc.user);
+        showToast("Username copied");
+      } else if (action === "copy-pass") {
+        navigator.clipboard?.writeText(acc.pass);
+        showToast("Password copied");
+      } else if (action === "copy-both") {
+        navigator.clipboard?.writeText(`user: ${acc.user}\nPassword: ${acc.pass}`);
+        showToast("User & pass copied");
+      } else if (action === "edit") {
         startEdit(id);
-      } else if (action === 'delete') {
+      } else if (action === "delete") {
         if (deleteConfirmId === id) {
-          users[currentUser].accounts = users[currentUser].accounts.filter(a => a.id !== id);
-          saveUsers(users);
+          const next = accounts.filter((a) => a.id !== id);
           visibleIds.delete(id);
           deleteConfirmId = null;
           clearTimeout(deleteTimer);
-          showToast('Account deleted');
+          await syncAccountsToCloud(next);
+          showToast("Account deleted");
           renderAccounts();
         } else {
           deleteConfirmId = id;
@@ -1009,73 +1153,50 @@
       }
     });
 
-    function exportBackup() {
-      if (!currentUser) return;
-      const users = getUsers();
-      const data = {
-        app: 'LT2 Account Vault',
-        exportedAt: new Date().toISOString(),
-        accounts: users[currentUser]?.accounts || []
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `lt2-vault-${currentUser}-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup exported');
-    }
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        currentUid = user.uid;
+        currentUser = (user.email || "").split("@")[0];
+        visibleIds.clear();
+        deleteConfirmId = null;
 
-    async function importBackup(event) {
-      const file = event.target.files[0];
-      if (!file || !currentUser) return;
+        document.getElementById("auth-view").classList.add("hidden");
+        document.getElementById("vault-view").classList.remove("hidden");
+        document.getElementById("welcome-text").textContent = `${currentUser}'s LT2 Vault`;
+        setSyncStatus("Loading...");
 
-      try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
-        const incoming = Array.isArray(parsed) ? parsed : parsed.accounts;
-        if (!Array.isArray(incoming)) throw new Error('Invalid format');
+        const cached = getCache()[user.uid];
+        if (Array.isArray(cached)) {
+          accounts = cached.map(normalizeAccount);
+          renderAccounts();
+        }
 
-        const users = getUsers();
-        const existing = users[currentUser].accounts || [];
-        const existingUsers = new Set(existing.map(a => a.user.toLowerCase()));
-        let added = 0;
+        try {
+          const snap = await getDoc(doc(db, "users", user.uid));
+          if (snap.exists() && Array.isArray(snap.data().accounts)) {
+            accounts = snap.data().accounts.map(normalizeAccount);
+            saveCache(user.uid, accounts);
+          } else if (!Array.isArray(cached)) {
+            accounts = [];
+          }
+          setSyncStatus("Synced with Firestore");
+        } catch {
+          setSyncStatus("Offline — showing local cache", true);
+        }
 
-        incoming.forEach(item => {
-          if (!item || !item.user || !item.pass) return;
-          if (existingUsers.has(item.user.toLowerCase())) return;
-          existing.push({
-            id: item.id || Date.now() + Math.floor(Math.random() * 10000),
-            user: String(item.user),
-            pass: String(item.pass),
-            role: item.role || 'Storage',
-            cash: Number(item.cash) || 0,
-            slots: Array.isArray(item.slots) ? item.slots.slice(0, 6) : ['', '', '', '', '', ''],
-            items: item.items || '',
-            note: item.note || '',
-            desc: item.desc || ''
-          });
-          existingUsers.add(item.user.toLowerCase());
-          added++;
-        });
-
-        users[currentUser].accounts = existing;
-        saveUsers(users);
+        setFormOpen(accounts.length === 0);
         renderAccounts();
-        showToast(`Imported ${added} new account${added === 1 ? '' : 's'}`);
-      } catch {
-        showToast('Invalid backup file');
-      } finally {
-        event.target.value = '';
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const savedSession = sessionStorage.getItem(SESSION_KEY);
-      const users = getUsers();
-      if (savedSession && users[savedSession]) {
-        loginUser(savedSession);
+      } else {
+        currentUid = null;
+        currentUser = null;
+        accounts = [];
+        visibleIds.clear();
+        deleteConfirmId = null;
+        cancelEdit();
+        document.getElementById("vault-view").classList.add("hidden");
+        document.getElementById("auth-view").classList.remove("hidden");
+        document.getElementById("accounts-list").innerHTML = "";
+        document.getElementById("search-input").value = "";
       }
     });
   </script>
